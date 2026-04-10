@@ -1,0 +1,236 @@
+/**
+ * HEADER.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the main header navigation component.
+ * Includes desktop navigation, mobile hamburger menu, and mobile nav panel.
+ * 
+ * Variables are sourced from variables.css
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('./variables.css');
+
+/* ─────────────────────────────────────────────────────────────────
+   || HEADER STRUCTURE ||
+   ───────────────────────────────────────────────────────────────── */
+
+header {
+  margin: var(--HEADER_MARGIN_TOP) 0 0 0;
+  width: 100%;
+  height: var(--HEADER_HEIGHT);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Desktop links hidden on mobile */
+.desktop-link-container {
+  display: none;
+}
+
+.desktop-link-container a {
+  margin: 0px 25px 0px 0px;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.desktop-link-container a:hover {
+  color: hsl(0, 94%, 66%);
+  transition: color 0.4s;
+}
+
+.login-btn {
+  padding: 7px 20px;
+  font-size: 0.6rem;
+  border: none;
+  color: #fff;
+  background-color: #fe7474;
+  /* border: 1px solid hsl(0, 0%, 0%); */
+  border-radius: 3px;
+  transition: all 0.7s;
+}
+
+.login-btn:hover {
+  color: hsl(0, 87%, 60%);
+  background-color: #fff;
+  border: 1px solid hsl(0, 87%, 60%);
+  cursor: pointer;
+  box-shadow: 0px 0.6px 3px gray;
+  transition: all 0.5s;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  gap: 5px;
+  flex-flow: column;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar {
+  display: block;
+  width: 22px;
+  height: 4px;
+  background: #1a1a2e;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  transform-origin: center;
+}
+
+.hamburger-btn.is-open .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.is-open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.is-open .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ─────────────────────────────────────────
+        || BACKDROP ||
+───────────────────────────────────────── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, 0);
+  pointer-events: none;
+  z-index: 200;
+  transition: background 0.35s ease;
+}
+
+.backdrop.is-open {
+  background: rgba(0, 0, 0, 0.452);
+  pointer-events: auto;
+}
+
+/* ─────────────────────────────────────────
+      || MOBILE NAV PANEL ||
+───────────────────────────────────────── */
+
+.nav-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: #1e1e3a;
+  padding: 1.25rem 1.5rem 2.5rem;
+  border-radius: 0 0 20px 20px;
+  transform: translateY(-110%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-panel.is-open {
+  transform: translateY(0);
+}
+
+.panel-header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin-bottom: 1.5rem;
+}
+
+.panel-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  ;
+}
+
+.panel-logo {
+  width: 110px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-nav-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-nav-link {
+  display: block;
+  text-align: center;
+  padding: 1rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.panel-nav-link:hover {
+  color: #a78bfa;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.panel-login-btn {
+  display: block;
+  width: 100%;
+  margin-top: 1.75rem;
+  padding: 0.9rem;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.panel-login-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+.panel-footer {
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+}
+
+.panel-footer img {
+  width: 25px;
+  margin-top: 60px;
+}

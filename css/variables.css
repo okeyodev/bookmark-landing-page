@@ -1,0 +1,221 @@
+/**
+ * VARIABLES.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Centralized design tokens and CSS variables for the Bookmark project.
+ * This file serves as the single source of truth for:
+ * - Color palette
+ * - Typography
+ * - Spacing and sizing
+ * - Transitions and animations
+ * - Border radius and shadows
+ * 
+ * Philosophy: All colors, spacing, and values appearing 3+ times
+ * should be defined as CSS variables here.
+ * ─────────────────────────────────────────────────────────────────
+ */ 
+
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────
+   || COLOR PALETTE ||
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  /* Primary Colors */
+  --COLOR_PRIMARY_BLUE: hsl(231, 69%, 60%);
+  --COLOR_PRIMARY_RED: hsl(0, 94%, 66%);
+  --COLOR_PRIMARY_RED_DARK: hsl(0, 87%, 60%);
+
+  /* Neutral Colors */
+  --COLOR_NEUTRAL_WHITE: #ffffff;
+  --COLOR_NEUTRAL_OFF_WHITE: #fffdfd;
+  --COLOR_NEUTRAL_WHITESMOKE: whitesmoke;
+  --COLOR_NEUTRAL_DARK_BLUE: #1b1b28;
+  --COLOR_NEUTRAL_VERY_DARK: #1a1a2e;
+  --COLOR_NEUTRAL_DARK_NAVY: #1e1e3a;
+  --COLOR_NEUTRAL_BLACK: black;
+  --COLOR_NEUTRAL_GRAY: gray;
+  --COLOR_NEUTRAL_GRAY_LIGHT: #888;
+
+  /* Text Colors */
+  --COLOR_TEXT_PRIMARY: #1b1b28;
+  --COLOR_TEXT_SECONDARY: hsl(0, 1%, 54%);
+  --COLOR_TEXT_LIGHT: #ffffff;
+
+  /* Error/Warning Colors */
+  --COLOR_ERROR_RED: #ff493f;
+
+  /* Semantic Colors */
+  --COLOR_BACKGROUND_LIGHT: #ffffff;
+  --COLOR_BACKGROUND_DARK: #1e1e3a;
+  --COLOR_SHAPE_BACKGROUND: hsl(231, 69%, 60%);
+  --COLOR_BORDER: rgba(0, 0, 0, 0.15);
+  --COLOR_BORDER_LIGHT: rgba(255, 255, 255, 0.12);
+  --COLOR_SHADOW: rgba(0, 0, 0, 0.126);
+  --COLOR_SHADOW_DARK: rgba(0, 0, 0, 0.452);
+  --COLOR_SHADOW_DEEP: rgba(0, 0, 0, 0.1);
+  --COLOR_SHADOW_INPUT: rgba(0, 0, 0, 0.215);
+
+  /* ─────────────────────────────────────────────────────────────────
+     || TYPOGRAPHY ||
+     ───────────────────────────────────────────────────────────────── */
+
+  /* Font Family */
+  --FONT_FAMILY_BASE: "Rubik", sans-serif;
+  --FONT_FAMILY_FALLBACK: sans-serif;
+
+  /* Font Sizes */
+  --FONT_SIZE_BASE: 0.7rem;
+  --FONT_SIZE_SMALL: 0.6rem;
+  --FONT_SIZE_SMALL_MEDIUM: 0.8rem;
+  --FONT_SIZE_SMALL_LARGE: 0.99rem;
+  --FONT_SIZE_SMALL_XL: 1.1rem;
+  --FONT_SIZE_MEDIUM: 1.5rem;
+  --FONT_SIZE_PARAGRAPH: 0.68rem;
+  --FONT_SIZE_ERROR: 0.85rem;
+
+  /* Font Weights */
+  --FONT_WEIGHT_NORMAL: 400;
+  --FONT_WEIGHT_MEDIUM: 500;
+  --FONT_WEIGHT_BOLD: 700;
+
+  /* Line Height */
+  --LINE_HEIGHT_TIGHT: 1.3;
+  --LINE_HEIGHT_NORMAL: 1.7;
+
+  /* ─────────────────────────────────────────────────────────────────
+     || SPACING ||
+     ───────────────────────────────────────────────────────────────── */
+
+  --SPACING_XS: 4px;
+  --SPACING_SM: 5px;
+  --SPACING_MD: 6px;
+  --SPACING_LG: 8px;
+  --SPACING_XL: 10px;
+  --SPACING_2XL: 15px;
+  --SPACING_3XL: 20px;
+  --SPACING_4XL: 25px;
+  --SPACING_5XL: 30px;
+  --SPACING_6XL: 40px;
+  --SPACING_7XL: 50px;
+  --SPACING_8XL: 90px;
+  --SPACING_9XL: 120px;
+  --SPACING_10XL: 250px;
+  --SPACING_11XL: 500px;
+
+  /* Container Padding */
+  --CONTAINER_PADDING_HORIZONTAL: 1.5rem;
+  --CONTAINER_MAX_WIDTH: 960px;
+
+  /* ─────────────────────────────────────────────────────────────────
+     || BORDER RADIUS ||
+     ───────────────────────────────────────────────────────────────── */
+
+  --BORDER_RADIUS_SMALL: 3px;
+  --BORDER_RADIUS_MEDIUM: 4px;
+  --BORDER_RADIUS_LARGE: 5px;
+  --BORDER_RADIUS_XLARGE: 10px;
+  --BORDER_RADIUS_ROUND: 20px;
+  --BORDER_RADIUS_FULL: 150px;
+
+  /* ─────────────────────────────────────────────────────────────────
+     || TRANSITIONS & ANIMATIONS ||
+     ───────────────────────────────────────────────────────────────── */
+
+  --TRANSITION_FAST: 0.3s ease;
+  --TRANSITION_NORMAL: 0.35s ease;
+  --TRANSITION_SMOOTH: 0.5s;
+  --TRANSITION_SLOW: 0.7s;
+
+  --TRANSITION_CUBIC_CUSTOM: cubic-bezier(0.4, 0, 0.2, 1);
+  --TRANSITION_CUBIC_EASE: ease;
+  --TRANSITION_CUBIC_EASE_OUT: ease-out;
+
+  /* ─────────────────────────────────────────────────────────────────
+     || SHADOWS ||
+     ───────────────────────────────────────────────────────────────── */
+
+  --SHADOW_SMALL: 1px 0px 10px rgba(0, 0, 0, 0.215);
+  --SHADOW_MEDIUM: 0px 0.6px 3px gray;
+  --SHADOW_LARGE: 0px 3px 9px rgba(0, 0, 0, 0.126);
+  --SHADOW_XLARGE: 0 12px 28px rgba(0, 0, 0, 0.1);
+
+  /* ─────────────────────────────────────────────────────────────────
+     || LAYOUT ||
+     ───────────────────────────────────────────────────────────────── */
+
+  --HEADER_HEIGHT: 50px;
+  --HEADER_MARGIN_TOP: 35px;
+  --SCROLL_PADDING_TOP: 70px;
+
+  --Z_INDEX_DROPDOWN: 100;
+  --Z_INDEX_BACKDROP: 200;
+  --Z_INDEX_MODAL: 300;
+  --Z_INDEX_ILLUSTRATION: 2;
+  --Z_INDEX_SHAPE_BG: 1;
+
+  /* ─────────────────────────────────────────────────────────────────
+     || BREAKPOINTS (for reference in media queries) ||
+     ───────────────────────────────────────────────────────────────── */
+
+  --BREAKPOINT_MOBILE: 769px;
+  --BREAKPOINT_DESKTOP: 900px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   || UNIVERSAL RESET ||
+   ───────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   || BASE STYLES ||
+   ───────────────────────────────────────────────────────────────── */
+
+html {
+  font-family: var(--FONT_FAMILY_BASE);
+  font-size: var(--FONT_SIZE_BASE);
+  scroll-padding-top: var(--SCROLL_PADDING_TOP);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--COLOR_TEXT_PRIMARY);
+  background-color: var(--COLOR_BACKGROUND_LIGHT);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   || UTILITY CLASSES ||
+   ───────────────────────────────────────────────────────────────── */
+
+/**
+ * Magic Container
+ * - Responsive container with max-width
+ * - Used throughout the site for consistent spacing
+ * - Centers content and applies horizontal padding
+ */
+.magic-container {
+  max-width: var(--CONTAINER_MAX_WIDTH);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--CONTAINER_PADDING_HORIZONTAL);
+}
+
+/* Flexbox utilities */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+}

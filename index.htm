@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Okeyode Victor">
+  <meta name="viewport" content="width=device-width initial-scale=1.0">
+  <title>BOOKMARK Landing Page</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/extension-download.css">
+  <link rel="stylesheet" href="css/feq-qustion.css">
+  <link rel="stylesheet" href="css/contact-us.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/media-quries.css">
+</head>
+
+<body>
+  <header>
+    <section class="header magic-container">
+      <section class="logo-container">
+        <img class="bookmark-logo" src="images/logo-bookmark.svg" alt="Bookmark Logo">
+      </section>
+
+      <nav>
+        <!-- Shown at 900px+ AKA (DESKTOP) -->
+        <div class="desktop-link-container">
+          <a href="#feature">FEATURES</a>
+          <a href="#pricing">PRICING</a>
+          <a href="#contact">CONTACT</a>
+          <button class="login-btn">LOGIN</button>
+        </div>
+
+        <!-- Shown below 900px  AKA (MOBILE) -->
+        <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Open navigation menu"
+          aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </nav>
+    </section>
+  </header>
+
+  <!-- || BACKDROP || -->
+  <section class="backdrop" id="backDrop" onclick="toggleMenu()"></section>
+
+  <!-- MOBILE NAV PANEL -->
+  <section class="nav-panel" id="navPanel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+
+    <div class="panel-header">
+      <section class="panel-logo-container">
+        <img class="panel-logo" src="images/logo-bookmark-white-text.svg" alt="Bookmark Logo">
+      </section>
+      <button class="close-btn" onclick="toggleMenu()" aria-label="Close navigation menu">✕</button>
+    </div>
+
+    <div class="panel-divider"></div>
+
+    <nav class="panel-nav-links">
+      <a href="#feature" class="panel-nav-link" onclick="toggleMenu()">FEATURE</a>
+      <a href="#pricing" class="panel-nav-link" onclick="toggleMenu()">PRICING</a>
+      <a href="#contact" class="panel-nav-link" onclick="toggleMenu()">CONTACT</a>
+    </nav>
+
+    <button class="panel-login-btn" onclick="toggleMenu()">LOGIN</button>
+
+    <div class="panel-footer">
+      <img src="images/Facebook-icon.svg" alt="Facebook Logo">
+      <img src="images/twitter-icon.svg" alt="Twitter Logo">
+    </div>
+  </section>
+
+  <main>
+    <!-- ─────────────────────────────────────────
+        || INTRODUCTION SECTION ||
+       ───────────────────────────────────────── -->
+    <section class="intro-mother-container magic-container">
+      <div class="intro-text-image-container">
+        <div class="intro-image-container">
+          <img class="tab-1" src="images/illustration-hero.svg" alt="Illustration Hero">
+        </div>
+        <div class="intro-text-btn-container">
+          <div class="intro-text-container">
+            <h1>A Simple Bookmark Manager</h1>
+            <p>
+              A clean and simple interface to organize your favorite websites &period; Open a new
+              browser tab and see your sites load instantly &period; Try it for free &period;
+            </p>
+          </div>
+          <div class="intro-btn-container">
+            <button class="intro-btn" type="">Get it on Chrome</button>
+            <button class="intro-btn">Get it on Firefox</button>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-background-shape"></div>
+    </section>
+
+
+    <!-- ─────────────────────────────────────────
+        || This is FEATURES SECTION ||
+       ───────────────────────────────────────── -->
+    <section class="features-mother-container magic-container" id="feature">
+      <!-- Top Text -->
+      <div class="features-text-container">
+        <h2>Features</h2>
+        <p>
+          Our aim is to make it quick and easy for you to access your favorite websites &period; Your bookmarks sync
+          between
+          your devices so you can access them on the go &period;
+        </p>
+      </div>
+
+      <!-- Tab Navigation Buttons -->
+      <div class="features-tabs-nav">
+        <button class="tab-btn active" data-tab="1">Simple Bookmarking</button>
+        <button class="tab-btn" data-tab="2">Speedy Searching</button>
+        <button class="tab-btn" data-tab="3">Easy Sharing</button>
+      </div>
+
+      <!-- TAB CONTENT PANELS -->
+      <section class="features-tabs-content">
+        <!-- PANEL 1: Simple BookingMarking -->
+        <section class="tab-panel active" data-panel="1">
+          <div class="panel-image-container">
+            <img src="images/illustration-features-tab-1.svg" alt=" Tab 1">
+          </div>
+          <div class="panel-text-container">
+            <h2>Booking in one click</h2>
+            <p>
+              Organize your bookmarks however you like &period; Our simple drag-and-drop interface gives you complete
+              control
+              over
+              how you manage your favorite sites &period;
+            </p>
+            <a class="features-anchor" href="#">More info</a>
+          </div>
+        </section>
+
+
+        <!-- PANEL 2: SPEEDY SEARCHING -->
+        <section class="tab-panel" data-panel="2">
+          <div class="panel-image-container">
+            <img src="images/illustration-features-tab-2.svg" alt=" Tab 2">
+          </div>
+          <div class="panel-text-container">
+            <h2>Intelligent search</h2>
+            <p>
+              Our powerful search feature will help you find saved sites in no time at all &period; No need to trawl
+              through
+              all
+              of your bookmarks &period;
+            </p>
+            <a class="features-anchor" href="#">More info</a>
+          </div>
+        </section>
+
+        <!-- PANEL 3: Easy Sharing -->
+        <section class="tab-panel" data-panel="3">
+          <div class="panel-image-container">
+            <img src="images/illustration-features-tab-3.svg" alt=" Tab 3">
+          </div>
+          <div class="panel-text-container">
+            <h2>Sharing your bookmarks</h2>
+            <p>
+              Easily share your bookmarks and collections with others &period; Create a shareable
+              link that you can send at the click of a button &period;
+            </p>
+            <a class="features-anchor" href="#">More info</a>
+          </div>
+        </section>
+      </section>
+
+      <div class="rounded-background-shape-features"></div>
+    </section>
+
+
+    <!-- ─────────────────────────────────────────
+        || THE DOWNLOAD EXTENSION SECTION ||
+       ───────────────────────────────────────── -->
+    <section class="extension-mother-container magic-container" id="pricing">
+      <div class="extension-text-container">
+        <h2>
+          Download the extension
+        </h2>
+        <p>
+          We&rsquo;ve got more browsers in the pipeline &period; Please do let us know if you&rsquo;ve got a favorite you&rsquo;d like us
+          to
+          prioritize &period;
+        </p>
+      </div>
+
+      <div class="extensions-container">
+        <!-- CHROME DIVISION-->
+        <div class="extension card-1">
+          <img class="extension-logo" src="images/logo-chrome.svg" alt="Chrome">
+
+          <h3>Add to Chrome</h3>
+          <small>Minimum version 62</small>
+
+          <hr class="divider">
+
+          <div class="extension-anchor-container">
+            <a class="extension-anchor" href="">Add & install Extension</a>
+          </div>
+        </div>
+
+        <!-- FIRE DIVISION-->
+        <div class="extension card-2">
+          <img class="extension-logo" src="images/logo-firefox.svg" alt="Chrome">
+
+          <h3>Add to Firefox</h3>
+          <small>Minimum version 55</small>
+
+          <hr class="divider">
+
+          <div class="extension-anchor-container">
+            <a class="extension-anchor" href="">Add & install Extension</a>
+          </div>
+        </div>
+
+        <!-- OPERA DIVISION-->
+        <div class="extension card-3">
+          <img class="logo" src="images/logo-opera.svg" alt="Chrome">
+
+          <h3>Add to Opera</h3>
+          <small>Minimum version 46</small>
+
+          <hr class="divider">
+
+          <div class="extension-anchor-container">
+            <a class="extension-anchor" href="">Add & install Extension</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+        || FREQUENT ASKED QUESTIONS SECTION ||
+       ───────────────────────────────────────── -->
+    <section class="frequent-questions-container magic-container">
+      <div class="frequent-header-container">
+        <h2>Frequently Asked Questions</h2>
+        <p>Here are some of our FAQs &period; If you have any other questions you&rsquo;d like answered please feel free to
+          email us &period;</p>
+      </div>
+
+      <div class="questions-answers-container">
+        <!-- Question 1-->
+        <div class="frequent-items">
+          <div class="frequent-question">
+            <span class="question">What is Bookmark&quest;</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="answer">
+            <p>
+              Lorem ipsum dolor sit amet&comma; consectetur adipiscing elit &period; Fusce tincidunt justo eget ultricies
+              fringilla &period; Phasellus blandit ipsum quis quam ornare mattis &period;
+            </p>
+          </div>
+        </div>
+        <!-- Question 2 -->
+        <div class="frequent-items">
+          <div class="frequent-question">
+            <span class="question">How can I request a new browser&quest;</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="answer">
+            <p>
+              Vivamus luctus eros aliquet convallis ultricies &period; Mauris augue massa&comma; ultricies non ligula &period;
+              Suspendisse
+              imperdiet &period; Vivamus luctus eros aliquet convallis ultricies &period; Mauris augue massa&comma; ultricies
+              non ligula &period;
+              Suspendisse imperdie tVivamus luctus eros aliquet convallis ultricies &period; Mauris augue massa&comma;
+              ultricies
+              non ligula &period; Suspendisse imperdiet &period;
+            </p>
+          </div>
+        </div>
+        <!-- Question 3 -->
+        <div class="frequent-items">
+          <div class="frequent-question">
+            <span class="question">Is there a mobile app&quest;</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="answer">
+            <p>
+              Sed consectetur quam id neque fermentum accumsan &period; Praesent luctus vestibulum dolor&comma; ut condimentum
+              urna vulputate eget &period; Cras in ligula quis est pharetra mattis sit amet pharetra purus &period; Sed
+              sollicitudin
+              ex et ultricies bibendum &period;
+            </p>
+          </div>
+        </div>
+        <!-- Question 4 -->
+        <div class="frequent-items">
+          <div class="frequent-question">
+            <span class="question">What about other Chromium browsers&quest;</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="answer">
+            <p>
+              Integer condimentum ipsum id imperdiet finibus &period; Vivamus in placerat mi&comma; at euismod dui &period;
+              Aliquam vitae
+              neque eget nisl gravida pellentesque non ut velit &period;
+          </div>
+        </div>
+
+      </div>
+      <a class="frequent-anchor" href="">More Info</a>
+    </section>
+  </main>
+
+  <!-- CONTACT US SECTION -->
+  <section class="contact-us" id="contact">
+    <h4>35&comma;000+ ALREADY JOINED</h4>
+    <h2>Stay up-to-date with what we&rsquo;re doing</h2>
+    <div class="form-container">
+      <form action="">
+
+        <div class="input-wrapper">
+          <input type="email" id="emailInput" placeholder="Enter your email address">
+          <p class="error-message">Whoops&comma; make sure it&apos;s an email</p>
+        </div>
+
+        <button type="submit" id="submitBtn">Contact Us</button>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="footer-nav">
+      <img src="images/logo-bookmark-white-text.svg" alt="Bookmark Logo">
+      <a href="#feature">FEATURES</a>
+      <a href="#pricing">PRICING</a>
+      <a href="#contact">CONTACT</a>
+
+      <div class="footer-socialmedia-icon">
+        <img src="images/Facebook-icon.svg" alt="Facebook Logo">
+        <img src="images/twitter-icon.svg" alt="Twitter Logo">
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

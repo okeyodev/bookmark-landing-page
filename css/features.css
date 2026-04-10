@@ -1,0 +1,157 @@
+/**
+ * FEATURES.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the features section (tabs) and extension download cards.
+ * Variables sourced from: variables.css
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('./variables.css');
+
+/* ─────────────────────────────────────────
+        || FEATURE SECTION ||
+───────────────────────────────────────── */
+
+
+/* || FEATURE SECTION || */
+
+.features-text-container,
+.extension-text-container {
+  text-align: center;
+  /*  margin-bottom: 20px; */
+  margin: 90px 0px 20px 0px;
+
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: column;
+}
+
+.features-text-container h2,
+.extension-text-container h2 {
+  margin-bottom: 10px;
+}
+
+.features-text-container p,
+.extension-text-container p,
+.frequent-header-container p {
+  text-align: center;
+  color: var(--COLOR_TEXT_SECONDARY);
+  line-height: var(--LINE_HEIGHT_NORMAL);
+}
+
+.features-tabs-nav {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  border-top: 1px solid var(--COLOR_BORDER);
+  margin-top: 40px;
+  width: 100%;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--COLOR_BORDER);
+  padding: 1rem;
+  width: 100%;
+  cursor: pointer;
+  font-size: var(--FONT_SIZE_SMALL_LARGE);
+  color: var(--COLOR_TEXT_SECONDARY);
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: var(--COLOR_PRIMARY_RED);
+}
+
+/* The red line under the Active tab */
+.tab-btn.active {
+  color: var(--COLOR_TEXT_PRIMARY);
+  font-weight: 500;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 4px;
+  background-color: var(--COLOR_PRIMARY_RED);
+}
+
+.tab-panel {
+  display: none;
+  /* Hide all panels by default */
+  padding-top: 4rem;
+}
+
+.tab-panel.active {
+  display: block;
+  /* Show only the active panel */
+}
+
+.panel-image-container {
+  position: relative;
+  /* Needed for the background shape */
+  margin-bottom: 4rem;
+}
+
+.panel-image-container img {
+  width: 100%;
+  max-width: 350px;
+  display: block;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  /* Keep the illustration  above the shape */
+}
+
+/* The Blue Background Shape */
+.panel-image-container::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  /* Place it behind the image */
+  bottom: -3rem;
+  left: -50vw;
+  /* Push it far to the left... */
+  width: 130vw;
+  /* make it super wide... */
+  top: 25%;
+  background-color: var(--COLOR_PRIMARY_BLUE);
+  border-radius: 0px 150px 150px 0px;
+}
+
+.panel-text-container,
+.extension-text-container p {
+  text-align: center;
+  /*  margin-top: 10px; */
+  margin: 0 auto;
+  /* width: 70%; */
+}
+
+.panel-text-container h2 {
+  font-size: var(--FONT_SIZE_MEDIUM);
+  color: var(--COLOR_TEXT_PRIMARY);
+  margin: 6rem 0rem 1rem 0rem;
+}
+
+.panel-text-container p {
+  line-height: var(--LINE_HEIGHT_NORMAL);
+  color: var(--COLOR_TEXT_SECONDARY);
+  margin-bottom: 1rem;
+}
+
+.features-anchor {
+  display: none;
+  /* Hidden on mobile, shown on desktop */
+}
+
+/* This is the background shape for desktop view, hidden on mobile */
+.rounded-background-shape-features {
+  display: none;
+}

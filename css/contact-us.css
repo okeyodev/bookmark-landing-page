@@ -1,0 +1,117 @@
+/**
+ * CONTACT-US.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the email subscription/contact section.
+ * Variables sourced from: variables.css
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('./variables.css');
+
+/* ─────────────────────────────────────────
+        || CONTACT US SECTION ||
+───────────────────────────────────────── */
+.contact-us {
+  background-color: var(--COLOR_PRIMARY_BLUE);
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4em;
+  gap: 2em;
+}
+
+.contact-us h4 {
+  font-weight: 500;
+  font-size: 0.68rem;
+  color: var(--COLOR_NEUTRAL_WHITE);
+  letter-spacing: 0.2em;
+}
+
+.contact-us h2 {
+  font-weight: 500;
+  color: var(--COLOR_NEUTRAL_WHITE);
+  width: 250px;
+  text-align: center;
+}
+
+/* The input itself - add padding-right so text doesn't run under the ! icon */
+.contact-us input {
+  width: 250px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  /* transparent by default */
+  padding: 1em;
+}
+
+.contact-us input::placeholder {
+  color: var(--COLOR_NEUTRAL_GRAY_LIGHT);
+  font-size: 0.99rem;
+  border: none;
+}
+
+.error-message {
+  display: none;
+  text-align: center;
+  width: 240px;
+  color: var(--COLOR_NEUTRAL_WHITE);
+  font-style: italic;
+  font-size: 0.85rem;
+  padding-left: 7px 4px 4px 4px;
+  background-color: var(--COLOR_ERROR_RED);
+  /* margin: 0px -5px; */
+  border-radius: 0px 0px 6px 6px;
+}
+
+/* ── When .error class is added by JS ── */
+
+/* Red border on the input */
+.input-wrapper.error input {
+  border: 3px solid var(--COLOR_ERROR_RED);
+  outline: none;
+}
+
+/* Show the error massage */
+.input-wrapper.error .error-message {
+  display: block;
+  margin: 0 auto;
+}
+
+/* The ! icon - using a CSS trick with a background image */
+.input-wrapper.error::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ff493f'/%3E%3Ctext x='12' y='17' text-anchor='middle' fill='white' font-size='14' font-family='Arial'%3E!%3C/text%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.contact-us button {
+  margin-top: 10px;
+  display: block;
+  width: 250px;
+  height: 30px;
+  border-radius: 4px;
+  border: none;
+  color: var(--COLOR_NEUTRAL_WHITE);
+  cursor: pointer;
+  background-color: var(--COLOR_ERROR_RED);
+  transition: all var(--TRANSITION_NORMAL);
+}
+
+.contact-us button:hover {
+  color: var(--COLOR_ERROR_RED);
+  background-color: var(--COLOR_NEUTRAL_WHITE);
+  transition: all var(--TRANSITION_NORMAL);
+}
+
+/* Wrapper holds input + error together */
+.input-wrapper {
+  position: relative;
+  width: 250px;
+}

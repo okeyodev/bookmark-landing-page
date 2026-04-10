@@ -1,0 +1,113 @@
+/**
+ * FEQ-QUSTION.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the FAQ (Frequently Asked Questions) accordion section.
+ * Variables sourced from: variables.css
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('./variables.css');
+
+/* ─────────────────────────────────────────
+ || FREQUENT ASKED QUESTIONS SECTION ||
+───────────────────────────────────────── */
+.frequent-questions-container {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.frequent-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  cursor: pointer;
+}
+
+.frequent-items {
+  border-bottom: 1px solid var(--COLOR_BORDER);
+}
+
+/* Answer hidden by default */
+.answer {
+  max-height: 0;
+  /* height is zero = invisible  */
+  overflow: hidden;
+  /* clips anything that would peek out */
+  transition: max-height var(--TRANSITION_NORMAL);
+}
+
+.answer p {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* When JavaScript adds the "open" class, reveal it */
+.frequent-items.open .answer {
+  max-height: 300px;
+  /* now it has room to show */
+}
+
+.chevron {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--TRANSITION_NORMAL);
+  flex-shrink: 0;
+}
+
+/* Rotate arrow when open */
+.frequent-items.open .chevron {
+  transform: rotate(180deg);
+}
+
+.frequent-header-container {
+  text-align: center;
+  margin-top: 120px;
+
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+}
+
+.frequent-header-container p {
+  width: 330px;
+  margin-top: 15px;
+}
+
+.questions-answers-container {
+  width: 330px;
+  text-align: center;
+  margin: 0 auto;
+  margin-top: 25px;
+}
+
+.question,
+.chevron {
+  transition: all var(--TRANSITION_NORMAL);
+}
+
+.question:hover,
+.chevron:hover {
+  color: var(--COLOR_PRIMARY_RED);
+  transition: all var(--TRANSITION_NORMAL);
+}
+
+.frequent-anchor {
+  text-align: center;
+  background-color: var(--COLOR_PRIMARY_BLUE);
+  color: var(--COLOR_NEUTRAL_WHITE);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  margin: 2.5rem 0 9rem 0;
+  transition: all var(--TRANSITION_FAST);
+}
+
+.frequent-anchor:hover {
+  color: var(--COLOR_PRIMARY_BLUE);
+  background-color: var(--COLOR_NEUTRAL_WHITE);
+  border: 2px solid var(--COLOR_PRIMARY_BLUE);
+  transition: all var(--TRANSITION_SMOOTH);
+}

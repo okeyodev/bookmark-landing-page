@@ -1,0 +1,44 @@
+/**
+ * FOOTER.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the footer section.
+ * Variables sourced from: variables.css
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('./variables.css');
+
+/* ─────────────────────────────────────────
+        || FOOTER SECTION ||
+───────────────────────────────────────── */
+.footer-nav {
+  margin: 0 auto;
+  background-color: black;
+  height: auto;
+  display: flex;
+  flex-flow: column;
+  /* justify-content: center; */
+  align-items: center;
+}
+
+.footer-nav img {
+  width: 100px;
+  margin: 20px 0px;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: var(--COLOR_NEUTRAL_WHITE);
+  margin-top: 10px;
+}
+
+.footer-socialmedia-icon {
+  width: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-socialmedia-icon img {
+  width: 100%;
+  margin-left: 3px;
+}

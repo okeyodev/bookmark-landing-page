@@ -1,0 +1,219 @@
+/**
+ * MEDIA-QURIES.CSS
+ * ─────────────────────────────────────────────────────────────────
+ * Responsive design media queries and breakpoint overrides.
+ * Variables sourced from: variables.css
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('./variables.css');
+
+
+
+/* ─────────────────────────────────────────
+        || DESKTOP STYLES (900px+) ||
+───────────────────────────────────────── */
+@media (min-width: 900px) {
+  .intro-mother-container {
+    --shape-top: 250px;
+    --shape-width: 500px;
+  }
+
+  .hamburger-btn {
+    display: none;
+  }
+
+  .desktop-link-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .intro-text-image-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /*  .intro-text-btn-container {
+    width: 350px;
+  } */
+
+  .intro-text-container {
+    align-items: flex-start;
+  }
+
+  .intro-text-container h1,
+  .intro-text-container p {
+    text-align: left;
+  }
+
+  .intro-btn-container {
+    justify-content: start;
+  }
+
+  .intro-image-container {
+    width: 750px;
+    margin-left: 150px;
+  }
+
+  .tab-1 {
+    width: 100%;
+  }
+
+  .intro-text-btn-container {
+    order: 1;
+    align-items: end;
+  }
+
+  .intro-image-container {
+    order: 2;
+  }
+
+  .intro-btn {
+    margin: 0 var(--SPACING_4XL) 0 0;
+  }
+
+  .rounded-background-shape {
+    width: 520px;
+    top: 20%;
+  }
+
+  .features-text-container {
+    margin: 90px 0px 20px 0px;
+  }
+
+  .features-text-container h2,
+  .extension-text-container h2 {
+    margin-bottom: 13px;
+  }
+
+  .features-text-container p,
+  .extension-text-container p {
+    width: 330px;
+    margin: 0 auto;
+  }
+
+  /* Make tab navigation horizontal  */
+  .features-tabs-nav {
+    flex-flow: row;
+    justify-content: space-evenly;
+    width: 100%;
+    margin: 40px auto 0;
+    border-top: none;
+  }
+
+  .tab-btn {
+    border-bottom: 1px solid var(--COLOR_BORDER);
+  }
+
+  .tab-btn.active::after {
+    width: 100%;
+    /* make the red line span the full width */
+  }
+
+  .tab-panel.active {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    /* Space between image and text */
+    padding-top: 4.5rem;
+    position: relative;
+    /* Required for the background shape */
+    width: 100%;
+  }
+
+  /* Hide the mobile background shape */
+  .panel-image-container::after {
+    display: none;
+  }
+
+  .panel-image-container {
+    flex-basis: 50%;
+    /* Image takes up 50% of the width */
+    margin-bottom: 0;
+  }
+
+  .panel-text-container {
+    /* flex-basis: 27%; */
+    text-align: left;
+    width: 289px;
+
+
+  }
+
+  .panel-text-container h2 {
+    font-size: 2rem;
+  }
+
+  .features-anchor {
+    display: inline-block;
+    /* Show the 'More info' button */
+    background-color: var(--COLOR_PRIMARY_BLUE);
+    color: var(--COLOR_NEUTRAL_WHITE);
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--BORDER_RADIUS_LARGE);
+    margin-top: 1rem;
+    transition: all var(--TRANSITION_FAST);
+  }
+
+  .features-anchor:hover {
+    color: var(--COLOR_PRIMARY_BLUE);
+    background-color: var(--COLOR_NEUTRAL_WHITE);
+    border: 2px solid var(--COLOR_PRIMARY_BLUE);
+    transition: all var(--TRANSITION_SMOOTH);
+  }
+
+  /* Show and style the desktop background shape */
+  .rounded-background-shape-features {
+    display: block;
+    position: absolute;
+    height: clamp(150px, 20vw, 180px);
+    width: clamp(700px, 40vw, 900px);
+    background-color: var(--COLOR_PRIMARY_BLUE);
+    border-radius: 0px 150px 150px 0px;
+    left: -30rem;
+    bottom: 7rem;
+    z-index: -1;
+  }
+
+  .features-mother-container {
+    position: relative;
+    /* This is CRITICAL for positioning the shape */
+    padding-bottom: 10rem;
+    /* Add space for the shape */
+  }
+
+  .extensions-container {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+  }
+
+  .card-1 {
+    transform: translateY(0);
+    /* Lowest */
+  }
+
+  .card-2 {
+    transform: translateY(20px);
+    /* Middle */
+  }
+
+  .card-3 {
+    transform: translateY(40px);
+    /* Highest */
+  }
+
+  .form-container form {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+  }
+
+  .contact-us button {
+    margin: 0px;
+    width: 150px;
+  }
+}
